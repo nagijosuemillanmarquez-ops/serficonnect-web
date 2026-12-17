@@ -1,1 +1,12 @@
-const toggle=document.querySelector('.menu-toggle');const nav=document.querySelector('#nav');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');}));document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{document.querySelector('[name=mensaje]').value='Me interesa el paquete '+a.dataset.plan+'. Quisiera solicitar una cotización.';}));document.querySelector('#contactForm').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const message=`Solicitud SERFICONNECT\nNombre: ${d.get('nombre')}\nCorreo: ${d.get('correo')}\nNegocio: ${d.get('negocio')||'No indicado'}\nMensaje: ${d.get('mensaje')}`;navigator.clipboard?.writeText(message).then(()=>{document.querySelector('#formStatus').textContent='Solicitud copiada. Envíala al equipo por tu canal de contacto. El formulario todavía no envía mensajes automáticamente.';}).catch(()=>{document.querySelector('#formStatus').textContent='El formulario aún no tiene un correo de destino configurado. Copia tus datos manualmente para enviarlos.';});});
+const toggle=document.querySelector('.menu-toggle');const nav=document.querySelector('#nav');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');}));document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{document.querySelector('[name=mensaje]').value='Me interesa el paquete '+a.dataset.plan+'. Quisiera solicitar una cotización.';}));document.querySelector('#contactForm').addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.currentTarget);const message=`Solicitud SERFICONNECT\nNombre: ${d.get('nombre')}\nCorreo: ${d.get('correo')}\nNegocio: ${d.get('negocio')||'No indicado'}\nMensaje: ${d.get('mensaje')}`
+const telefono = '17797327268';
+const enlace = `https://wa.me/${telefono}?text=${encodeURIComponent(message)}`;
+
+document.querySelector('#formStatus').textContent =
+  'WhatsApp se abrirá con tu mensaje preparado. Presiona Enviar para compartirlo.';
+
+window.open(enlace, '_blank', 'noopener,noreferrer');
+});
+
+
+
